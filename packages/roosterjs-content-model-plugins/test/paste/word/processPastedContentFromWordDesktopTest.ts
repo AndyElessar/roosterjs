@@ -7,6 +7,7 @@ import {
     createDomToModelContext,
     domToContentModel,
     moveChildNodes,
+    NumberingListType,
 } from 'roosterjs-content-model-dom';
 import type { CssRule } from 'roosterjs-content-model-types';
 
@@ -101,6 +102,8 @@ describe('processPastedContentFromWordDesktopTest', () => {
                 expect(model).toEqual(expectedModel);
             }
         }
+
+        return model;
     }
 
     it('Remove Comment | mso-element:comment-list', () => {
@@ -532,7 +535,10 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 listType: 'UL',
                                 dataset: {},
                                 format: {
-                                    marginBottom: undefined,
+                                    marginTop: '0px',
+                                    marginBottom: '0px',
+                                    paddingLeft: '0px',
+                                    paddingRight: '0px',
                                     wordList: 'l0',
                                 },
                             },
@@ -634,7 +640,10 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 listType: 'UL',
                                 dataset: {},
                                 format: {
-                                    marginBottom: undefined,
+                                    marginTop: '0px',
+                                    marginBottom: '0px',
+                                    paddingLeft: '0px',
+                                    paddingRight: '0px',
                                     wordList: 'l0',
                                 },
                             },
@@ -736,7 +745,10 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 listType: 'UL',
                                 dataset: {},
                                 format: {
-                                    marginBottom: undefined,
+                                    marginTop: '0px',
+                                    marginBottom: '0px',
+                                    paddingLeft: '0px',
+                                    paddingRight: '0px',
                                     wordList: 'l0',
                                 },
                             },
@@ -744,7 +756,10 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 listType: 'UL',
                                 dataset: {},
                                 format: {
-                                    marginBottom: undefined,
+                                    marginTop: '0px',
+                                    marginBottom: '0px',
+                                    paddingLeft: '0px',
+                                    paddingRight: '0px',
                                     wordList: 'l0',
                                 },
                             },
@@ -845,7 +860,10 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 listType: 'UL',
                                 dataset: {},
                                 format: {
-                                    marginBottom: undefined,
+                                    marginTop: '0px',
+                                    marginBottom: '0px',
+                                    paddingLeft: '0px',
+                                    paddingRight: '0px',
                                     wordList: 'l1',
                                 },
                             },
@@ -853,7 +871,10 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 listType: 'UL',
                                 dataset: {},
                                 format: {
-                                    marginBottom: undefined,
+                                    marginTop: '0px',
+                                    marginBottom: '0px',
+                                    paddingLeft: '0px',
+                                    paddingRight: '0px',
                                     wordList: 'l1',
                                 },
                             },
@@ -1254,9 +1275,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 },
                             ],
                             blockType: 'BlockGroup',
-                            format: {
-                                marginLeft: '0in',
-                            },
+                            format: {},
                             blockGroupType: 'ListItem',
                             blocks: [
                                 {
@@ -1302,7 +1321,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     listType: 'OL',
                                     format: {
                                         marginTop: '1em',
-                                        paddingLeft: '0px',
                                         wordList: 'l0',
                                     },
                                     dataset: {
@@ -1311,9 +1329,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 },
                             ],
                             blockType: 'BlockGroup',
-                            format: {
-                                marginLeft: '104px',
-                            },
+                            format: {},
                             blockGroupType: 'ListItem',
                             blocks: [
                                 {
@@ -1359,7 +1375,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     listType: 'OL',
                                     format: {
                                         marginTop: '1em',
-                                        paddingLeft: '0px',
                                         wordList: 'l0',
                                     },
                                     dataset: {
@@ -1378,9 +1393,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 },
                             ],
                             blockType: 'BlockGroup',
-                            format: {
-                                marginLeft: '0in',
-                            },
+                            format: {},
                             blockGroupType: 'ListItem',
                             blocks: [
                                 {
@@ -2789,7 +2802,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                         startNumberOverride: 1,
                                     },
@@ -2804,9 +2816,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '1in',
                             },
                         },
                         {
@@ -2848,7 +2858,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -2858,7 +2867,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                         startNumberOverride: 1,
                                     },
@@ -2873,9 +2881,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '1.5in',
                             },
                         },
                         {
@@ -2917,7 +2923,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -2927,7 +2932,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -2937,7 +2941,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                         startNumberOverride: 1,
                                     },
@@ -2952,9 +2955,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '2in',
                             },
                         },
                         {
@@ -2996,7 +2997,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3006,7 +3006,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3016,7 +3015,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3026,7 +3024,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                         startNumberOverride: 1,
                                     },
@@ -3041,9 +3038,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '2.5in',
                             },
                         },
                         {
@@ -3085,7 +3080,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3095,7 +3089,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3105,7 +3098,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3115,7 +3107,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3125,7 +3116,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                         startNumberOverride: 1,
                                     },
@@ -3140,9 +3130,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '3in',
                             },
                         },
                         {
@@ -3184,7 +3172,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3194,7 +3181,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3204,7 +3190,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3214,7 +3199,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3224,7 +3208,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3234,7 +3217,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                         startNumberOverride: 1,
                                     },
@@ -3249,9 +3231,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '3.5in',
                             },
                         },
                         {
@@ -3293,7 +3273,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3303,7 +3282,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3313,7 +3291,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3323,7 +3300,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3333,7 +3309,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3343,7 +3318,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3353,7 +3327,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                         startNumberOverride: 500,
                                     },
@@ -3368,9 +3341,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '4in',
                             },
                         },
                         {
@@ -3412,7 +3383,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3422,7 +3392,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3432,7 +3401,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3442,7 +3410,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3452,7 +3419,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3462,7 +3428,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3472,7 +3437,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3482,7 +3446,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                         startNumberOverride: 6,
                                     },
@@ -3497,9 +3460,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '4.5in',
                             },
                         },
                         {
@@ -3541,7 +3502,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3551,7 +3511,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3561,7 +3520,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3571,7 +3529,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3581,7 +3538,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3591,7 +3547,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3601,7 +3556,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3615,9 +3569,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '4in',
                             },
                         },
                         {
@@ -3659,7 +3611,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3669,7 +3620,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3679,7 +3629,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3689,7 +3638,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3699,7 +3647,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3709,7 +3656,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3723,9 +3669,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '3.5in',
                             },
                         },
                         {
@@ -3767,7 +3711,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3777,7 +3720,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3787,7 +3729,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3797,7 +3738,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3807,7 +3747,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3821,9 +3760,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '3in',
                             },
                         },
                         {
@@ -3865,7 +3802,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3875,7 +3811,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3885,7 +3820,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3895,7 +3829,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":3}' },
@@ -3909,9 +3842,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '2.5in',
                             },
                         },
                         {
@@ -3953,7 +3884,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -3963,7 +3893,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -3973,7 +3902,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":1}' },
@@ -3987,9 +3915,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '2in',
                             },
                         },
                         {
@@ -4031,7 +3957,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -4041,7 +3966,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":13}' },
@@ -4055,9 +3979,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '1.5in',
                             },
                         },
                         {
@@ -4099,7 +4021,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l3',
                                     },
                                     dataset: { editingInfo: '{"orderedStyleType":5}' },
@@ -4113,9 +4034,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '116%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '0in',
-                                marginLeft: '1in',
                             },
                         },
                         {
@@ -4333,7 +4252,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: {},
@@ -4347,9 +4265,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '107%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '8pt',
-                                marginLeft: '1in',
                             },
                         },
                         {
@@ -4424,7 +4340,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: {},
@@ -4438,9 +4353,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '107%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '8pt',
-                                marginLeft: '1in',
                             },
                         },
                         {
@@ -4476,7 +4389,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: {},
@@ -4486,7 +4398,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l1',
                                     },
                                     dataset: {},
@@ -4500,9 +4411,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '107%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '8pt',
-                                marginLeft: '117pt',
                             },
                         },
                         {
@@ -4577,7 +4486,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l2',
                                     },
                                     dataset: {},
@@ -4591,9 +4499,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '107%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '8pt',
-                                marginLeft: '1in',
                             },
                         },
                         {
@@ -4725,7 +4631,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l0',
                                     },
                                     dataset: {},
@@ -4739,9 +4644,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '105%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '8pt',
-                                marginLeft: '1in',
                             },
                         },
                         {
@@ -4821,7 +4724,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     format: {
                                         marginTop: '0in',
                                         marginRight: '0in',
-                                        paddingLeft: '0px',
                                         wordList: 'l0',
                                     },
                                     dataset: {},
@@ -4835,9 +4737,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                             format: {
                                 lineHeight: '105%',
                                 marginTop: '0in',
-                                marginRight: '0in',
                                 marginBottom: '8pt',
-                                marginLeft: '1in',
                             },
                         },
                     ],
@@ -5056,7 +4956,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     listType: 'OL',
                                     format: {
                                         marginTop: '1em',
-                                        paddingLeft: '0px',
                                         wordList: 'l0',
                                         startNumberOverride: 1,
                                     },
@@ -5070,9 +4969,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 isSelected: false,
                                 format: {},
                             },
-                            format: {
-                                marginLeft: '1in',
-                            },
+                            format: {},
                         },
                         {
                             blockType: 'Paragraph',
@@ -5125,7 +5022,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     listType: 'OL',
                                     format: {
                                         marginTop: '1em',
-                                        paddingLeft: '0px',
                                         wordList: 'l0',
                                     },
                                     dataset: {
@@ -5136,7 +5032,6 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                     listType: 'OL',
                                     format: {
                                         marginTop: '1em',
-                                        paddingLeft: '0px',
                                         wordList: 'l0',
                                         startNumberOverride: 1,
                                     },
@@ -5150,9 +5045,7 @@ describe('processPastedContentFromWordDesktopTest', () => {
                                 isSelected: false,
                                 format: {},
                             },
-                            format: {
-                                marginLeft: '1.5in',
-                            },
+                            format: {},
                         },
                         {
                             blockType: 'Paragraph',
@@ -5178,6 +5071,385 @@ describe('processPastedContentFromWordDesktopTest', () => {
                 true,
                 htmlBefore
             );
+        });
+
+        it('List item format holder should use its own font, not a stale font from a previous element, when there is no Word fake bullet markup', () => {
+            const html =
+                '<p class="MsoNormal">Text before the list</p>' +
+                '<ul type="disc">' +
+                '<li class="MsoNormal" style="mso-list:l0 level1 lfo1;font-family:Aptos;font-size:10pt">Item 1</li>' +
+                '<li class="MsoNormal" style="mso-list:l0 level1 lfo1;font-family:Aptos;font-size:10pt">Item 2</li>' +
+                '</ul>';
+
+            runTest(html, {
+                blockGroupType: 'Document',
+                blocks: [
+                    {
+                        blockType: 'Paragraph',
+                        segments: [
+                            {
+                                segmentType: 'Text',
+                                text: 'Text before the list',
+                                format: {},
+                            },
+                        ],
+                        format: {
+                            marginTop: '1em',
+                            marginBottom: '1em',
+                        },
+                        decorator: {
+                            tagName: 'p',
+                            format: {},
+                        },
+                    },
+                    {
+                        blockType: 'BlockGroup',
+                        blockGroupType: 'ListItem',
+                        blocks: [
+                            {
+                                blockType: 'Paragraph',
+                                segments: [
+                                    {
+                                        segmentType: 'Text',
+                                        text: 'Item 1',
+                                        format: {
+                                            fontFamily: 'Aptos',
+                                            fontSize: '10pt',
+                                        },
+                                    },
+                                ],
+                                format: {},
+                                isImplicit: true,
+                                segmentFormat: {
+                                    fontFamily: 'Aptos',
+                                    fontSize: '10pt',
+                                },
+                            },
+                        ],
+                        levels: [
+                            {
+                                listType: 'OL',
+                                dataset: {
+                                    editingInfo: '{"orderedStyleType":1}',
+                                },
+                                format: {
+                                    wordList: 'l0',
+                                    marginBottom: undefined,
+                                },
+                            },
+                        ],
+                        // This is the key assertion: the format holder (used to render the list
+                        // bullet/number) must reflect this list item's own font, not whatever was
+                        // left over in context.segmentFormat from the previous paragraph.
+                        formatHolder: {
+                            segmentType: 'SelectionMarker',
+                            isSelected: false,
+                            format: {
+                                fontFamily: 'Aptos',
+                                fontSize: '10pt',
+                            },
+                        },
+                        format: {},
+                    },
+                    {
+                        blockType: 'BlockGroup',
+                        blockGroupType: 'ListItem',
+                        blocks: [
+                            {
+                                blockType: 'Paragraph',
+                                segments: [
+                                    {
+                                        segmentType: 'Text',
+                                        text: 'Item 2',
+                                        format: {
+                                            fontFamily: 'Aptos',
+                                            fontSize: '10pt',
+                                        },
+                                    },
+                                ],
+                                format: {},
+                                isImplicit: true,
+                                segmentFormat: {
+                                    fontFamily: 'Aptos',
+                                    fontSize: '10pt',
+                                },
+                            },
+                        ],
+                        levels: [
+                            {
+                                listType: 'OL',
+                                dataset: {
+                                    editingInfo: '{"orderedStyleType":1}',
+                                },
+                                format: {
+                                    wordList: 'l0',
+                                    marginBottom: undefined,
+                                },
+                            },
+                        ],
+                        formatHolder: {
+                            segmentType: 'SelectionMarker',
+                            isSelected: false,
+                            format: {
+                                fontFamily: 'Aptos',
+                                fontSize: '10pt',
+                            },
+                        },
+                        format: {},
+                    },
+                ],
+            });
+        });
+
+        describe('List item text under a Word number that is italic or bold on its own', () => {
+            const number = (n: number, open: string, close: string) =>
+                `<!--[if !supportLists]-->${open}<span style="mso-list:Ignore">${n}.` +
+                '<span style="font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;</span></span>' +
+                `${close}<!--[endif]-->`;
+
+            function paste(html: string) {
+                const container = document.createElement('div');
+                const pasted = document.createDocumentFragment();
+
+                container.innerHTML = html;
+                moveChildNodes(pasted, container);
+
+                const event = createBeforePasteEventMock(pasted);
+
+                processPastedContentFromWordDesktop(
+                    event.domToModelOption,
+                    html,
+                    JSON.parse(JSON.stringify(WORD_DESKTOP_CSS_RULES))
+                );
+
+                const model = domToContentModel(
+                    pasted,
+                    createDomToModelContext(undefined, event.domToModelOption)
+                );
+                const findText = (text: string) => {
+                    for (const block of model.blocks) {
+                        const paragraph = block.blockType == 'BlockGroup' ? block.blocks[0] : block;
+
+                        if (paragraph?.blockType == 'Paragraph') {
+                            for (const segment of paragraph.segments) {
+                                if (segment.segmentType == 'Text' && segment.text == text) {
+                                    return {
+                                        textFormat: segment.format,
+                                        holderFormat:
+                                            block.blockType == 'BlockGroup' &&
+                                            block.blockGroupType == 'ListItem'
+                                                ? block.formatHolder.format
+                                                : undefined,
+                                    };
+                                }
+                            }
+                        }
+                    }
+
+                    throw new Error('Missing pasted text: ' + text);
+                };
+
+                return findText;
+            }
+
+            it('Italic number: the number stays italic and text that is not italic turns italic off', () => {
+                const findText = paste(
+                    `<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1">${number(
+                        1,
+                        '<i>',
+                        '</i>'
+                    )}Upright text</p>` +
+                        `<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1">${number(
+                            2,
+                            '<i>',
+                            '</i>'
+                        )}<i>Italic text</i></p>` +
+                        `<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1;font-style:italic">${number(
+                            3,
+                            '<i>',
+                            '</i>'
+                        )}Italic paragraph</p>` +
+                        `<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1;font-style:normal">${number(
+                            4,
+                            '<i>',
+                            '</i>'
+                        )}Paragraph says normal</p>` +
+                        '<p class="MsoNormal">After the list</p>'
+                );
+
+                expect(findText('Upright text').holderFormat?.italic).toBe(true);
+                expect(findText('Upright text').textFormat.italic).toBe(false);
+                expect(findText('Italic text').textFormat.italic).toBe(true);
+                expect(findText('Italic paragraph').textFormat.italic).toBe(true);
+                expect(findText('Paragraph says normal').holderFormat?.italic).toBe(true);
+                expect(findText('Paragraph says normal').textFormat.italic).toBe(false);
+                expect(findText('After the list').textFormat.italic).toBeUndefined();
+            });
+
+            it('Bold number: the number stays bold and text that is not bold turns bold off', () => {
+                const findText = paste(
+                    `<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1">${number(
+                        1,
+                        '<b>',
+                        '</b>'
+                    )}Regular text</p>` +
+                        `<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1">${number(
+                            2,
+                            '<b>',
+                            '</b>'
+                        )}<b>Bold text</b></p>` +
+                        `<p class="MsoListParagraph" style="mso-list:l0 level1 lfo1;font-weight:bold">${number(
+                            3,
+                            '<b>',
+                            '</b>'
+                        )}Bold paragraph</p>` +
+                        '<p class="MsoNormal">After the list</p>'
+                );
+
+                expect(findText('Regular text').holderFormat?.fontWeight).toBe('bold');
+                expect(findText('Regular text').textFormat.fontWeight).toBe('normal');
+                expect(findText('Bold text').textFormat.fontWeight).toBe('bold');
+                expect(findText('Bold paragraph').holderFormat?.fontWeight).toBe('bold');
+                expect(findText('Bold paragraph').textFormat.fontWeight).toBe('bold');
+                expect(findText('After the list').textFormat.fontWeight).toBeUndefined();
+            });
+        });
+
+        describe('Numbered headings', () => {
+            const spacer =
+                '<span style="font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;&nbsp;</span>';
+            // Word's headings aren't bold, so a <b> that reached the number would show
+            const h1 = '<h1 style="mso-list:l0 level1 lfo1;font-weight:normal">';
+            const h2 = '<h2 style="mso-list:l0 level2 lfo1;font-weight:normal">';
+            let getStyleMetadataSpy: jasmine.Spy;
+
+            beforeEach(() => {
+                // Word's heading numbering, 1 and 1.1, which has no matching list style
+                getStyleMetadataSpy = spyOn(getStyleMetadata, 'getStyleMetadata').and.returnValue(
+                    new Map<string, WordMetadata>()
+                        .set('l0:level1', { 'mso-level-text': '%1' })
+                        .set('l0:level2', { 'mso-level-text': '%1\\.%2' })
+                );
+            });
+
+            function getListItem(html: string) {
+                const item = runTest(html).blocks[0];
+
+                if (item.blockType != 'BlockGroup' || item.blockGroupType != 'ListItem') {
+                    throw new Error('Expected a list item, got ' + item.blockType);
+                }
+
+                return item;
+            }
+
+            [
+                {
+                    name:
+                        'with <font> around it, as Word writes when it does not use CSS for fonts',
+                    html: `${h1}<![if !supportLists]><font size="5" color="#0f4761" face="Aptos Display"><span style="font-size:16pt"><span style="mso-list:Ignore">1${spacer}</span></span></font><![endif]>One</h1>`,
+                    text: 'One',
+                    label: '"1 "',
+                    holder: { fontSize: '2em', fontWeight: 'normal' },
+                },
+                {
+                    name: 'with <i> and <font> around it, as Word writes for an italic number',
+                    html: `${h2}<![if !supportLists]><i><font size="4" color="#0f4761" face="Aptos Display"><span style="font-size:13pt"><span style="mso-list:Ignore">1.1${spacer}</span></span></font></i><![endif]>Two</h2>`,
+                    text: 'Two',
+                    label: '"1.1 "',
+                    holder: { fontSize: '1.5em', fontWeight: 'normal' },
+                },
+                {
+                    name: 'with <b> and two <span>s around it, in the comment form',
+                    html: `${h2}<!--[if !supportLists]--><b><span><span style="font-size:13pt"><span style="mso-list:Ignore">1.1${spacer}</span></span></span></b><!--[endif]-->Two</h2>`,
+                    text: 'Two',
+                    label: '"1.1 "',
+                    holder: { fontSize: '1.5em', fontWeight: 'normal' },
+                },
+                {
+                    name: 'in a table-of-contents bookmark around the number and the text',
+                    html: `${h2}<a name="_Toc1"><![if !supportLists]><span style="font-size:13pt"><span style="mso-list:Ignore">1.1${spacer}</span></span><![endif]>Two</a></h2>`,
+                    text: 'Two',
+                    label: '"1.1 "',
+                    holder: { fontSize: '1.5em', fontWeight: 'normal' },
+                },
+                {
+                    name: 'after an empty bookmark and whitespace',
+                    html: `${h2}<a name="_GoBack"></a>\n <![if !supportLists]><font face="Aptos Display"><span style="font-size:13pt"><span style="mso-list:Ignore">1.1${spacer}</span></span></font><![endif]>Two</h2>`,
+                    text: 'Two',
+                    label: '"1.1 "',
+                    holder: { fontSize: '1.5em', fontWeight: 'normal' },
+                },
+                {
+                    name: 'in the same element as the text',
+                    html: `${h2}<span style="font-size:13pt"><span style="mso-list:Ignore">1.1${spacer}</span>Two</span></h2>`,
+                    text: 'Two',
+                    label: '"1.1 "',
+                    holder: { fontSize: '13pt', fontWeight: 'normal' },
+                },
+            ].forEach(({ name, html, text, label, holder }) => {
+                it('keeps Word number ' + name, () => {
+                    const item = getListItem(html);
+                    const paragraph = item.blocks[0];
+                    const segments = paragraph.blockType == 'Paragraph' ? paragraph.segments : [];
+
+                    expect(item.format.listStyleType).toBe(label);
+                    // Word's number is the label only, not part of the text
+                    expect(
+                        segments
+                            .map(segment => (segment.segmentType == 'Text' ? segment.text : ''))
+                            .join('')
+                            .trim()
+                    ).toBe(text);
+                    // The number's format comes from the heading and getBulletElement's element only,
+                    // so a deeper <i> or <b> around it doesn't reach it
+                    expect(item.formatHolder.format).toEqual(holder);
+                });
+            });
+
+            it('adds no label without a number element, or with one after text in the same wrapper', () => {
+                const noNumber =
+                    '<h2 style="mso-list:l0 level2 lfo1"><font face="Aptos Display"><span>2024</span></font></h2>';
+                const numberAfterTextInWrapper =
+                    '<h2 style="mso-list:l0 level2 lfo1"><font face="Aptos Display"><span>Two</span><span style="mso-list:Ignore">1.1</span></font></h2>';
+
+                expect(getListItem(noNumber).format.listStyleType).toBeUndefined();
+                expect(getListItem(numberAfterTextInWrapper).format.listStyleType).toBeUndefined();
+            });
+
+            it('adds no label for a number with letters, like A.1, nested or not', () => {
+                // The label only takes digits and dots, the same as before, wherever Word puts the number
+                const nested = `${h2}<![if !supportLists]><font face="Aptos Display"><span style="font-size:13pt"><span style="mso-list:Ignore">A.1${spacer}</span></span></font><![endif]>Two</h2>`;
+                const notNested = `${h2}<![if !supportLists]><span style="font-size:13pt"><span style="mso-list:Ignore">A.1${spacer}</span></span><![endif]>Two</h2>`;
+
+                expect(getListItem(nested).format.listStyleType).toBeUndefined();
+                expect(getListItem(notNested).format.listStyleType).toBeUndefined();
+            });
+
+            it('adds no label when the numbering has a matching list style', () => {
+                // Word's "1)" numbering has a matching list style, which shows the number,
+                // so the heading gets no label even with a number element to read it from
+                getStyleMetadataSpy.and.returnValue(
+                    new Map<string, WordMetadata>().set('l0:level1', { 'mso-level-text': '%1\\)' })
+                );
+                const item = getListItem(
+                    `${h1}<![if !supportLists]><font face="Aptos Display"><span style="font-size:16pt"><span style="mso-list:Ignore">1)${spacer}</span></span></font><![endif]>One</h1>`
+                );
+
+                expect(item.format.listStyleType).toBeUndefined();
+                expect(item.levels[0].dataset.editingInfo).toBe(
+                    JSON.stringify({ orderedStyleType: NumberingListType.DecimalParenthesis })
+                );
+            });
+
+            it('reads the number from the bullet element first', () => {
+                // Not Word's markup: a number element after the heading's text, and a number split
+                // across two number elements. The bullet element reads each number whole.
+                const numberAfterText = `${h1}One<span style="mso-list:Ignore">1</span></h1>`;
+                const splitNumber = `${h2}<span><span style="mso-list:Ignore">1</span><span style="mso-list:Ignore">.1</span></span>Two</h2>`;
+
+                expect(getListItem(numberAfterText).format.listStyleType).toBe('"1 "');
+                expect(getListItem(splitNumber).format.listStyleType).toBe('"1.1 "');
+            });
         });
     });
 });

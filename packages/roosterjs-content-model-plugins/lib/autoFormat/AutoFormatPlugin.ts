@@ -1,4 +1,4 @@
-import { ChangeSource } from 'roosterjs-content-model-dom';
+import { ChangeSource, isElementOfType, isNodeOfType } from 'roosterjs-content-model-dom';
 import { checkAndInsertHorizontalLine } from './horizontalLine/checkAndInsertHorizontalLine';
 import { createLink } from './link/createLink';
 import { getListTypeStyle } from './list/getListTypeStyle';
@@ -304,7 +304,7 @@ export class AutoFormatPlugin implements EditorPlugin {
         const rawEvent = event.rawEvent;
         const selection = editor.getDOMSelection();
         if (
-            rawEvent.inputType === 'insertText' &&
+            (rawEvent.inputType === 'insertText' || rawEvent.inputType?.startsWith('delete')) &&
             selection &&
             selection.type === 'range' &&
             selection.range.collapsed
@@ -328,13 +328,63 @@ export class AutoFormatPlugin implements EditorPlugin {
         }
     }
 
+    private shouldHandleAutoDirection(insertedText: string | null) {
+        return (
+            !!this.options.autoDirection &&
+            (insertedText === null || (!!insertedText && !!getTextDirection(insertedText)))
+        );
+    }
+
     private handleAutoDirection(editor: IEditor, insertedText: string | null, range: Range) {
-        if (!this.options.autoDirection || !insertedText || !getTextDirection(insertedText)) {
+        if (!this.shouldHandleAutoDirection(insertedText)) {
             return;
         }
 
-        const block = editor.getDOMHelper().findClosestBlockElement(range.startContainer);
-        const expectedDirection = getTextDirection(block.textContent || '');
+        const domHelper = editor.getDOMHelper();
+        let listItem = domHelper.findClosestElementAncestor(range.startContainer, 'li,td,th');
+
+        if (!listItem || !isElementOfType(listItem, 'li')) {
+            listItem = null;
+        }
+
+        while (listItem?.parentElement) {
+            const list: HTMLElement = listItem.parentElement;
+            let parentItem: HTMLElement | null;
+
+            if (
+                list.parentElement &&
+                (isElementOfType(list.parentElement, 'ol') ||
+                    isElementOfType(list.parentElement, 'ul'))
+            ) {
+                let sibling: Element | null = list.previousElementSibling;
+
+                while (
+                    sibling &&
+                    !(isNodeOfType(sibling, 'ELEMENT_NODE') && isElementOfType(sibling, 'li'))
+                ) {
+                    sibling = sibling.previousElementSibling;
+                }
+
+                parentItem = isNodeOfType(sibling, 'ELEMENT_NODE') ? sibling : null;
+            } else {
+                parentItem = domHelper.findClosestElementAncestor(list, 'li,td,th');
+            }
+
+            if (!parentItem || !isElementOfType(parentItem, 'li')) {
+                break;
+            }
+
+            listItem = parentItem;
+        }
+
+        if (listItem?.previousElementSibling) {
+            return;
+        }
+
+        const block = listItem || domHelper.findClosestBlockElement(range.startContainer);
+        const expectedDirection =
+            getTextDirection(getAutoDirectionText(block)) ||
+            (insertedText === null ? 'ltr' : undefined);
         const inlineDirection = block.style.direction;
         const cachedDirection =
             inlineDirection === 'ltr' || inlineDirection === 'rtl'
@@ -386,6 +436,19 @@ export class AutoFormatPlugin implements EditorPlugin {
     }
 
     private handleContentChangedEvent(editor: IEditor, event: ContentChangedEvent) {
+        if (
+            this.options.autoDirection &&
+            event.source === ChangeSource.Keyboard &&
+            (event.formatApiName === 'handleBackspaceKey' ||
+                event.formatApiName === 'handleDeleteKey')
+        ) {
+            const selection = event.selection || editor.getDOMSelection();
+
+            if (selection?.type === 'range' && selection.range.collapsed) {
+                this.handleAutoDirection(editor, null, selection.range);
+            }
+        }
+
         const { autoLink, autoTel, autoMailto } = this.options;
         if (event.source == 'Paste' && (autoLink || autoTel || autoMailto)) {
             createLink(editor, {
@@ -395,6 +458,23 @@ export class AutoFormatPlugin implements EditorPlugin {
             });
         }
     }
+}
+
+function getAutoDirectionText(node: Node): string {
+    if (isNodeOfType(node, 'TEXT_NODE')) {
+        return node.nodeValue || '';
+    }
+
+    return Array.from(node.childNodes)
+        .map(child =>
+            isNodeOfType(child, 'ELEMENT_NODE') &&
+            (isElementOfType(child, 'ol') ||
+                isElementOfType(child, 'ul') ||
+                isElementOfType(child, 'table'))
+                ? ''
+                : getAutoDirectionText(child)
+        )
+        .join('');
 }
 
 const createAnchor = (doc: Document, url: string, text: string) => {

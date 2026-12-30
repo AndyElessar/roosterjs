@@ -20,6 +20,7 @@ const initialState: OptionState = {
         markdown: true,
         markdownPaste: true,
         imageEditPlugin: true,
+        horizontalLineEditPlugin: true,
         hyperlink: true,
         customReplace: true,
         hiddenProperty: true,
@@ -62,8 +63,11 @@ const initialState: OptionState = {
         codeFormat: {},
     },
     markdownPasteOptions: {
-        autoConversion: false,
+        autoConversion: true,
         undoConversion: false,
+        markdownToModelOptions: {
+            emptyLine: 'merge',
+        },
     },
     editPluginOptions: {
         handleTabKey: {
@@ -76,7 +80,10 @@ const initialState: OptionState = {
     },
     customReplacements: emojiReplacements,
     disableSideResize: false,
-    experimentalFeatures: new Set<ExperimentalFeature>(['HandleDropInternalContent']),
+    experimentalFeatures: new Set<ExperimentalFeature>([
+        'FilterInvisibleUnicode',
+        'HandleDropInternalContent',
+    ]),
 };
 
 export class EditorOptionsPlugin extends SidePanePluginImpl<OptionsPane, OptionPaneProps> {

@@ -16,6 +16,7 @@ import { normalizeTable } from './normalizeTable';
 import type {
     ContentModelBlock,
     ContentModelBlockFormat,
+    ContentModelDivider,
     ContentModelDocument,
     ContentModelHyperLinkFormat,
     ContentModelListItem,
@@ -62,6 +63,9 @@ export function mergeModel(
         moveParagraphAfterListIntoList(insertPosition);
     }
 
+    // Capture before the trailing paragraph is added to source below
+    const sourceBlockCount = source.blocks.length;
+
     if (addParagraphAfterMergedContent && !mergeTable) {
         const { paragraph, marker } = insertPosition || {};
         const newPara = createParagraph(false /* isImplicit */, paragraph?.format, marker?.format);
@@ -72,10 +76,16 @@ export function mergeModel(
         if (mergeFormat && mergeFormat != 'none') {
             const newFormat: ContentModelSegmentFormat = {
                 ...(target.format || {}),
+                ...(options?.preserveParagraphDecorator
+                    ? {
+                          ...insertPosition.paragraph.decorator?.format,
+                          ...insertPosition.paragraph.segmentFormat,
+                      }
+                    : undefined),
                 ...insertPosition.marker.format,
             };
 
-            applyDefaultFormat(source, newFormat, mergeFormat);
+            applyDefaultFormat(source, newFormat, mergeFormat, options?.preserveParagraphDecorator);
         }
 
         for (let i = 0; i < source.blocks.length; i++) {
@@ -87,7 +97,7 @@ export function mergeModel(
                     break;
 
                 case 'Divider':
-                    insertBlock(insertPosition, block);
+                    insertDivider(insertPosition, block, sourceBlockCount == 1);
                     break;
 
                 case 'Entity':
@@ -462,6 +472,29 @@ function splitParagraph(markerPosition: InsertPoint, newParaFormat: ContentModel
     return newParagraph;
 }
 
+function insertDivider(
+    markerPosition: InsertPoint,
+    divider: ContentModelDivider,
+    isStandaloneDivider: boolean
+) {
+    const { path } = markerPosition;
+    const listItemIndex = isStandaloneDivider
+        ? getClosestAncestorBlockGroupIndex(path, ['ListItem'], ['TableCell'])
+        : -1;
+    const listItem = path[listItemIndex];
+    const listParent = path[listItemIndex + 1];
+    const blockIndex =
+        listItem && listParent ? listParent.blocks.indexOf(listItem as ContentModelListItem) : -1;
+
+    if (blockIndex >= 0) {
+        // Insert before the list item so the list is split without splitting the item content
+        mutateBlock(listParent).blocks.splice(blockIndex, 0, divider);
+    } else {
+        // Mixed source content must keep its order, so insert at the marker
+        insertBlock(markerPosition, divider);
+    }
+}
+
 function insertBlock(markerPosition: InsertPoint, block: ContentModelBlock) {
     const { path } = markerPosition;
     const newParaFormat = block.blockType !== 'Paragraph' ? {} : block.format;
@@ -476,7 +509,8 @@ function insertBlock(markerPosition: InsertPoint, block: ContentModelBlock) {
 function applyDefaultFormat(
     group: ReadonlyContentModelBlockGroup,
     format: ContentModelSegmentFormat,
-    applyDefaultFormatOption: MergeFormatTypes
+    applyDefaultFormatOption: MergeFormatTypes,
+    preserveParagraphDecorator?: boolean
 ) {
     group.blocks.forEach(block => {
         mergeBlockFormat(applyDefaultFormatOption, block);
@@ -490,13 +524,23 @@ function applyDefaultFormat(
                         block.formatHolder.format
                     );
                 }
-                applyDefaultFormat(block, format, applyDefaultFormatOption);
+                applyDefaultFormat(
+                    block,
+                    format,
+                    applyDefaultFormatOption,
+                    preserveParagraphDecorator
+                );
                 break;
 
             case 'Table':
                 block.rows.forEach(row =>
                     row.cells.forEach(cell => {
-                        applyDefaultFormat(cell, format, applyDefaultFormatOption);
+                        applyDefaultFormat(
+                            cell,
+                            format,
+                            applyDefaultFormatOption,
+                            preserveParagraphDecorator
+                        );
                     })
                 );
                 break;
@@ -504,16 +548,30 @@ function applyDefaultFormat(
             case 'Paragraph':
                 const paragraphFormat = block.decorator?.format || {};
                 const paragraph = mutateBlock(block);
+                const paragraphTargetFormat =
+                    applyDefaultFormatOption === 'keepSourceEmphasisFormat' &&
+                    preserveParagraphDecorator
+                        ? { ...format, ...paragraphFormat }
+                        : format;
 
                 paragraph.segments.forEach(segment => {
                     if (segment.segmentType == 'General') {
-                        applyDefaultFormat(segment, format, applyDefaultFormatOption);
+                        applyDefaultFormat(
+                            segment,
+                            format,
+                            applyDefaultFormatOption,
+                            preserveParagraphDecorator
+                        );
                     }
 
-                    segment.format = mergeSegmentFormat(applyDefaultFormatOption, format, {
-                        ...paragraphFormat,
-                        ...segment.format,
-                    });
+                    segment.format = mergeSegmentFormat(
+                        applyDefaultFormatOption,
+                        paragraphTargetFormat,
+                        {
+                            ...paragraphFormat,
+                            ...segment.format,
+                        }
+                    );
 
                     if (segment.link) {
                         segment.link.format = mergeLinkFormat(
@@ -524,7 +582,10 @@ function applyDefaultFormat(
                     }
                 });
 
-                if (applyDefaultFormatOption === 'keepSourceEmphasisFormat') {
+                if (
+                    applyDefaultFormatOption === 'keepSourceEmphasisFormat' &&
+                    !preserveParagraphDecorator
+                ) {
                     delete paragraph.decorator;
                 }
                 break;
@@ -607,7 +668,7 @@ function mergeSegmentFormat(
 function getSemanticFormat(segmentFormat: ContentModelSegmentFormat): ContentModelSegmentFormat {
     const result: ContentModelSegmentFormat = {};
 
-    const { fontWeight, italic, underline } = segmentFormat;
+    const { fontWeight, italic, underline, strikethrough } = segmentFormat;
 
     if (fontWeight && fontWeight != 'normal') {
         result.fontWeight = fontWeight;
@@ -617,6 +678,9 @@ function getSemanticFormat(segmentFormat: ContentModelSegmentFormat): ContentMod
     }
     if (underline) {
         result.underline = underline;
+    }
+    if (strikethrough) {
+        result.strikethrough = strikethrough;
     }
 
     return result;

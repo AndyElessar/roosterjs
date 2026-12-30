@@ -19,6 +19,7 @@ export { buildSelectionMarker } from './domToModel/utils/buildSelectionMarker';
 export { updateMetadata, getMetadata, hasMetadata } from './modelApi/metadata/updateMetadata';
 export { isNodeOfType } from './domUtils/isNodeOfType';
 export { isElementOfType } from './domUtils/isElementOfType';
+export { isUnsafeUrl } from './domUtils/isUnsafeUrl';
 export { getObjectKeys } from './domUtils/getObjectKeys';
 export { getSafeIdSelector } from './domUtils/getSafeIdSelector';
 export { toArray } from './domUtils/toArray';
@@ -157,7 +158,15 @@ export { mergeModel } from './modelApi/editing/mergeModel';
 export { deleteSelection } from './modelApi/editing/deleteSelection';
 export { deleteSegment } from './modelApi/editing/deleteSegment';
 export { deleteBlock } from './modelApi/editing/deleteBlock';
-export { applyTableFormat, setFirstColumnFormatBorders } from './modelApi/editing/applyTableFormat';
+export {
+    applyTableFormat,
+    setFirstColumnFormatBorders,
+    setLastColumnFormatBorders,
+} from './modelApi/editing/applyTableFormat';
+export {
+    clearTableCellTextFormat,
+    TableCellTextFormatOption,
+} from './modelApi/editing/clearTableCellTextFormat';
 export {
     normalizeTable,
     MIN_ALLOWED_TABLE_CELL_WIDTH,

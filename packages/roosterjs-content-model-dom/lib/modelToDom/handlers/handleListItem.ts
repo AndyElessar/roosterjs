@@ -1,5 +1,6 @@
 import { applyFormat } from '../utils/applyFormat';
 import { applyMetadata } from '../utils/applyMetadata';
+import { applyWordLikeListStyles } from '../../modelApi/list/applyWordLikeListStyles';
 import { isGenericRoleElement } from '../../domUtils/isGenericRoleElement';
 import { reuseCachedElement } from '../../domUtils/reuseCachedElement';
 import { setParagraphNotImplicit } from '../../modelApi/block/setParagraphNotImplicit';
@@ -28,6 +29,7 @@ export const handleListItem: ContentModelBlockHandler<ContentModelListItem> = (
     refNode = context.modelHandlers.list(doc, parent, listItem, context, refNode);
 
     const { nodeStack } = context.listFormat;
+    const wordLikeStyles = (context.experimentalFeatures?.indexOf('WordLikeStyles') ?? -1) >= 0;
     const leafLevel: Partial<ModelToDomListStackItem> = nodeStack?.[nodeStack.length - 1] ?? {};
     const itemRefNode = leafLevel.refNode || null;
     const listParent = leafLevel.node || parent;
@@ -66,6 +68,10 @@ export const handleListItem: ContentModelBlockHandler<ContentModelListItem> = (
     }
 
     if (level) {
+        if (wordLikeStyles) {
+            applyWordLikeListStyles(listItem, context.implicitFormat.direction);
+        }
+
         applyFormat(li, context.formatAppliers.segment, listItem.formatHolder.format, context);
         applyFormat(li, context.formatAppliers.listItemThread, level.format, context);
 
@@ -75,15 +81,20 @@ export const handleListItem: ContentModelBlockHandler<ContentModelListItem> = (
         // Need to apply listItemElement formats after applying metadata since the list numbers value relies on the result of metadata handling
         applyFormat(li, context.formatAppliers.listItemElement, listItem.format, context);
 
-        stackFormat(context, listItem.formatHolder.format, () => {
-            stackFormat(
-                context,
-                listItem.format.direction ? { direction: listItem.format.direction } : null,
-                () => {
-                    context.modelHandlers.blockGroupChildren(doc, li, listItem, context);
-                }
-            );
-        });
+        stackFormat(
+            context,
+            listItem.formatHolder.format,
+            () => {
+                stackFormat(
+                    context,
+                    listItem.format.direction ? { direction: listItem.format.direction } : null,
+                    () => {
+                        context.modelHandlers.blockGroupChildren(doc, li, listItem, context);
+                    }
+                );
+            },
+            true /*isBlock*/
+        );
     } else {
         // There is no level for this list item, that means it should be moved out of the list
         // For each paragraph, make it not implicit so it will have a DIV around it, to avoid more paragraphs connected together

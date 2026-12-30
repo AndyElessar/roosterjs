@@ -5,6 +5,7 @@ import {
     updateListMetadata,
     createListItem,
     addBlock,
+    isBold,
     isElementOfType,
 } from 'roosterjs-content-model-dom';
 import type {
@@ -71,9 +72,14 @@ export function processAsListItem(
         updateListMetadata(lastLevel, metadata => Object.assign({}, metadata, listFormatMetadata));
     }
 
+    // Parse the list item element's own segment format (e.g. font family/size) into
+    // context.segmentFormat *before* creating the list item, so the format holder
+    // (used to render the list bullet/number) reflects this list item's own font instead
+    // of whatever was left over from the previously processed element.
+    parseFormat(element, context.formatParsers.segmentOnBlock, context.segmentFormat, context);
+
     const listItem = createListItem(listFormat.levels, context.segmentFormat);
 
-    parseFormat(element, context.formatParsers.segmentOnBlock, context.segmentFormat, context);
     parseFormat(element, context.formatParsers.listItemElement, listItem.format, context);
     parseFormat(
         element,
@@ -89,8 +95,35 @@ export function processAsListItem(
 
     beforeProcessingChildren?.(listItem);
 
-    context.elementProcessors.child(listItem, element, context);
+    const segmentFormat = context.segmentFormat;
+
+    try {
+        context.segmentFormat = getFormatForText(segmentFormat, listItem.formatHolder.format);
+        context.elementProcessors.child(listItem, element, context);
+    } finally {
+        context.segmentFormat = segmentFormat;
+    }
+
     addBlock(group, listItem);
+}
+
+// The item's text treats the format holder's format as already shown. So when only the bullet is italic or bold,
+// like Word's <i> around an italic number, text that doesn't set them must turn them off to keep its own look.
+function getFormatForText(
+    segmentFormat: ContentModelSegmentFormat,
+    holderFormat: ContentModelSegmentFormat
+): ContentModelSegmentFormat {
+    let format = segmentFormat;
+
+    if (holderFormat.italic && segmentFormat.italic === undefined) {
+        format = { ...format, italic: false };
+    }
+
+    if (isBold(holderFormat.fontWeight) && segmentFormat.fontWeight === undefined) {
+        format = { ...format, fontWeight: 'normal' };
+    }
+
+    return format;
 }
 
 const nonListElementParser: FormatParser<ContentModelListItemFormat> = (

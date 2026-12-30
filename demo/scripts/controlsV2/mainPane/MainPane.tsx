@@ -68,6 +68,7 @@ import {
     EditPlugin,
     HiddenPropertyPlugin,
     HyperlinkPlugin,
+    HorizontalLineEditPlugin,
     ImageEditPlugin,
     MarkdownPlugin,
     PastePlugin,
@@ -332,7 +333,8 @@ export class MainPane extends React.Component<{}, MainPaneState> {
                 buttons={getButtons(
                     this.state.activeTab,
                     this.formatPainterPlugin,
-                    this.imageEditPlugin
+                    this.imageEditPlugin,
+                    this.ribbonPlugin
                 )}
                 plugin={this.ribbonPlugin}
                 dir={this.state.isRtl ? 'rtl' : 'ltr'}
@@ -434,6 +436,7 @@ export class MainPane extends React.Component<{}, MainPaneState> {
                             defaultSegmentFormat={this.state.initState.defaultFormat}
                             inDarkMode={this.state.isDarkMode}
                             getDarkColor={getDarkColor}
+                            textSelectionColor="rgba(128, 128, 128, 0.3)"
                             snapshots={this.snapshotPlugin.getSnapshots()}
                             trustedHTMLHandler={trustedHTMLHandler}
                             initialModel={this.model}
@@ -594,6 +597,7 @@ export class MainPane extends React.Component<{}, MainPaneState> {
             pluginList.markdown && new MarkdownPlugin(markdownOptions),
             pluginList.markdownPaste && new MarkdownPastePlugin(markdownPasteOptions),
             this.imageEditPlugin,
+            pluginList.horizontalLineEditPlugin && new HorizontalLineEditPlugin(),
             pluginList.emoji && createEmojiPlugin(),
             pluginList.pasteOption && createPasteOptionPlugin(),
             pluginList.sampleEntity && new SampleEntityPlugin(),
